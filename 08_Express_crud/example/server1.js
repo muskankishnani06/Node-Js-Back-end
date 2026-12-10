@@ -41,6 +41,8 @@ app.get("/productList", (req, res, next) => {
   }
 });
 
+
+
 // creat
 
 app.post("/add", (req, res, next) => {
@@ -59,14 +61,14 @@ app.post("/add", (req, res, next) => {
 
   productList.push(newProduct);
 
-  res
-    .status(200)
-    .json({
-      success: true,
-      message: "new product added successfully",
-      newProduct,
-    });
+  res.status(200).json({
+    success: true,
+    message: "new product added successfully",
+    newProduct,
+  });
 });
+
+// update
 
 // undefined routs
 
