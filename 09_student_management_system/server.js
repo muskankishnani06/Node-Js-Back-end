@@ -1,10 +1,13 @@
 import express from "express";
 import HttpError from "./middleware/HttpError.js";
 import connectDB from "./config/connectDb.js";
+import studentRoutes from "./routes/student.route.js";
 
 const app = express();
 
 app.use(express.json());
+
+app.use("/student", studentRoutes);
 
 app.get("/", (req, res) => {
   res.json("Hello from server");
@@ -16,12 +19,12 @@ app.use((req, res, next) => {
 
 app.use((error, req, res, next) => {
   if (res.headersSent) {
-    next(error);
+    return next(error);
   }
 
-  res
-    .status(error.statuscode || 500)
-    .json({ error: error.message || "internal server error" });
+  res.status(error.statuscode || 500).json({
+    message: error.message || "Internal Server Error",
+  });
 });
 const port = 5000;
 
